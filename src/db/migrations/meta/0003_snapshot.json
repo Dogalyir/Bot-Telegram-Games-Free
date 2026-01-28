@@ -1,0 +1,170 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "27cca10e-68bf-4be9-8446-53e4b8caccb7",
+  "prevId": "4fc48343-08b1-4f93-a48a-ec7bed4d3caa",
+  "tables": {
+    "bighit_table": {
+      "name": "bighit_table",
+      "columns": {
+        "scheduleSeq": {
+          "name": "scheduleSeq",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ticketOpenDate": {
+          "name": "ticketOpenDate",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ticketCloseDate": {
+          "name": "ticketCloseDate",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ticketUrl": {
+          "name": "ticketUrl",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ticketStatus": {
+          "name": "ticketStatus",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "bighit_table_scheduleSeq_unique": {
+          "name": "bighit_table_scheduleSeq_unique",
+          "columns": [
+            "scheduleSeq"
+          ],
+          "isUnique": true
+        },
+        "bighit_index": {
+          "name": "bighit_index",
+          "columns": [
+            "scheduleSeq"
+          ],
+          "isUnique": false
+        },
+        "bighit_unique": {
+          "name": "bighit_unique",
+          "columns": [
+            "scheduleSeq"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "gamer_table": {
+      "name": "gamer_table",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "gamer_table_id_unique": {
+          "name": "gamer_table_id_unique",
+          "columns": [
+            "id"
+          ],
+          "isUnique": true
+        },
+        "gamer_index": {
+          "name": "gamer_index",
+          "columns": [
+            "id"
+          ],
+          "isUnique": false
+        },
+        "gamer_unique": {
+          "name": "gamer_unique",
+          "columns": [
+            "id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "nequi_table": {
+      "name": "nequi_table",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "nequi_table_id_unique": {
+          "name": "nequi_table_id_unique",
+          "columns": [
+            "id"
+          ],
+          "isUnique": true
+        },
+        "nequi_index": {
+          "name": "nequi_index",
+          "columns": [
+            "id"
+          ],
+          "isUnique": false
+        },
+        "nequi_unique": {
+          "name": "nequi_unique",
+          "columns": [
+            "id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

@@ -3,26 +3,9 @@ import { ComponentStatusTranslations } from "./api-nequi.d";
 import { db } from "./db";
 import { NequiTable } from "./db/db-schemas";
 import { eq } from "drizzle-orm";
+import { sendTelegramMessage } from "./telegram";
 
 const NEQUI_API_URL = "https://status.nequi.com.co/api/v2/summary.json";
-
-async function sendTelegramMessage(
-  chatId: string,
-  message: string
-): Promise<void> {
-  await fetch(
-    `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-    {
-      headers: { "Content-Type": "application/json" },
-      method: "POST",
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: message,
-        parse_mode: "HTML",
-      }),
-    }
-  );
-}
 
 function getComponentGroupName(
   component: Component,

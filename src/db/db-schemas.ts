@@ -14,3 +14,14 @@ export const NequiTable = sqliteTable("nequi_table", {
   index("nequi_index").on(t.id),
   unique("nequi_unique").on(t.id)
 ]);
+
+export const BigHitTable = sqliteTable("bighit_table", {
+  scheduleSeq: int().primaryKey().unique(),
+  ticketOpenDate: text(),
+  ticketCloseDate: text(),
+  ticketUrl: text(),
+  ticketStatus: text(),
+}, (t) => [
+  index("bighit_index").on(t.scheduleSeq),
+  unique("bighit_unique").on(t.scheduleSeq)
+]);

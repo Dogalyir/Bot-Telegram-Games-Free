@@ -2,6 +2,8 @@ import type { FilterGames } from "./src/api-gamer";
 import { db } from "./src/db";
 import { GamerTable } from "./src/db/db-schemas";
 import { startNequiMonitoring } from "./src/nequi-monitor";
+import { startBigHitMonitoring } from "./src/bighit-monitor";
+import { sendTelegramPhoto } from "./src/telegram";
 import "./src/db/migrate";
 
 const urlGamer = new URL("https://www.gamerpower.com/api/filter");
@@ -26,28 +28,19 @@ async function main() {
     // NO EXISTE EL JUEGO
     await db.insert(GamerTable).values({ id: game.id });
 
-    await fetch(
-      `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendPhoto`,
+    await sendTelegramPhoto(
+      "@GamerPowerDogalyir",
+      game.image,
+      `<b>${game.title}</b>\n\n${game.description}\n<i>🎮 Plataforma:</i> ${game.platforms}`.trim(),
       {
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-        body: JSON.stringify({
-          chat_id: "@GamerPowerDogalyir",
-          photo: game.image,
-          caption:
-            `<b>${game.title}</b>\n\n${game.description}\n<i>🎮 Plataforma:</i> ${game.platforms}`.trim(),
-          parse_mode: "HTML",
-          reply_markup: {
-            inline_keyboard: [
-              [
-                {
-                  text: "🎁 Reclamar",
-                  url: game.open_giveaway,
-                },
-              ],
-            ],
-          },
-        }),
+        inline_keyboard: [
+          [
+            {
+              text: "🎁 Reclamar",
+              url: game.open_giveaway,
+            },
+          ],
+        ],
       }
     );
   }
@@ -63,5 +56,13 @@ if (process.env.NEQUI) {
   await startNequiMonitoring(process.env.NEQUI);
 } else {
   console.log("ℹ️  Variable NEQUI no detectada, monitoreo de Nequi desactivado");
+}
+
+// Start BigHit monitoring if BIGHIT environment variable is set
+if (process.env.BIGHIT) {
+  console.log("🔍 Variable BIGHIT detectada, iniciando monitoreo de BigHit...");
+  await startBigHitMonitoring(process.env.BIGHIT);
+} else {
+  console.log("ℹ️  Variable BIGHIT no detectada, monitoreo de BigHit desactivado");
 }
 
